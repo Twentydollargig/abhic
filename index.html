@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Logo Designer | Professional Brand Identity</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables for Consistency */
+        :root {
+            --primary-color: #1dbf73; /* Fiverr Greenish for trust */
+            --primary-dark: #19a463;
+            --secondary-color: #404145; /* Dark Grey Text */
+            --bg-light: #f7f7f7;
+            --white: #ffffff;
+            --accent: #ffbe5b; /* Gold for premium feel */
+            --text-color: #62646a;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(29, 191, 115, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #fff 50%, #eefcf5 50%);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .hero-text span {
+            color: var(--primary-color);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 30px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Stats Strip */
+        .stats {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 40px 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 250px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay a {
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        /* Services / Features */
+        .features {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: start;
+        }
+
+        .pricing-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+            z-index: 1;
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-color);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .pricing-features i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 80px 0;
+            background-color: var(--white);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--secondary-color);
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: var(--text-color);
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+        }
+
+        .footer-text {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    Abhi C
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#services">Services</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="https://go.fiverr.com/visit/?bta=891044&brand=fp&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fmrtranscendence%252Fdo-a-unique-timeless-professional-and-minimalist-logo-design%253Fcontext_referrer%253Dsubcategory_listing%2526source%253Ddrop_down_filters%2526ref_ctx_id%253Db0541632f7ac476ca956acaaad7b1ea1%2526pckg_id%253D1%2526pos%253D8%2526context_type%253Drating%2526funnel%253Db0541632f7ac476ca956acaaad7b1ea1%2526ref%253Dpro%25253Aany%25257Cseller_level%25253Atop_rated_seller%2526imp_id%253Dada04b23-88dc-4d49-81fd-c7709064b751" class="btn btn-primary" style="padding: 8px 20px;">Contact Me</a>
+                </div>
+                <div class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>I will do a <span>unique, timeless, professional and minimalist logo design</span> Logo For Your Brand</h1>
+                        <p>Stand out from the competition with a professional, memorable, and high-quality logo design. 100% satisfaction guaranteed.</p>
+                        <a href="https://go.fiverr.com/visit/?bta=891044&brand=fp&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fmrtranscendence%252Fdo-a-unique-timeless-professional-and-minimalist-logo-design%253Fcontext_referrer%253Dsubcategory_listing%2526source%253Ddrop_down_filters%2526ref_ctx_id%253Db0541632f7ac476ca956acaaad7b1ea1%2526pckg_id%253D1%2526pos%253D8%2526context_type%253Drating%2526funnel%253Db0541632f7ac476ca956acaaad7b1ea1%2526ref%253Dpro%25253Aany%25257Cseller_level%25253Atop_rated_seller%2526imp_id%253Dada04b23-88dc-4d49-81fd-c7709064b751" class="btn btn-primary">Check Packages</a>
+                        <a href="https://go.fiverr.com/visit/?bta=891044&brand=fp&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fmrtranscendence%252Fdo-a-unique-timeless-professional-and-minimalist-logo-design%253Fcontext_referrer%253Dsubcategory_listing%2526source%253Ddrop_down_filters%2526ref_ctx_id%253Db0541632f7ac476ca956acaaad7b1ea1%2526pckg_id%253D1%2526pos%253D8%2526context_type%253Drating%2526funnel%253Db0541632f7ac476ca956acaaad7b1ea1%2526ref%253Dpro%25253Aany%25257Cseller_level%25253Atop_rated_seller%2526imp_id%253Dada04b23-88dc-4d49-81fd-c7709064b751" class="btn btn-outline">View Portfolio</a>
+                    </div>
+                    <div class="hero-image">
+                        <!-- Placeholder for a hero image/illustration -->
+                        <img src="https://i.ibb.co/wFh3FLky/Brand-Guidelines-Portfolio-tvjepy.jpg" alt="Logo Design Illustration">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>136,000+</h3>
+                        <p> logo designs completed across teams</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100+</h3>
+                        <p>global brand identities</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5.0</h3>
+                        <p>Average Rating</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10+</h3>
+                        <p>Years Experience Award-winning designer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="portfolio">
+            <div class="container">
+                <h2 class="section-title">My Recent Work</h2>
+                <p class="section-subtitle">Check out some of the logo designs I've created for clients worldwide.</p>
+                
+                <div class="portfolio-grid">
+                    <!-- Using Picsum for placeholders. Replace with your real logos -->
+                    <div class="portfolio-item">
+                        <img src="https://i.ibb.co/j9c0qHSZ/design-a-professional-logo-brand-book-and-corporate-brand-identity.webp" alt="Logo Design 1">
+                        <div class="portfolio-overlay">
+                            <a href="#">View Large</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://i.ibb.co/DPxC2RHZ/design-a-professional-logo-brand-book-and-corporate-brand-identity-1.webp" alt="Logo Design 2">
+                        <div class="portfolio-overlay">
+                            <a href="#">View Large</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://i.ibb.co/YFBdRjbr/Shipzy-Brand-Guidelines-ro746x.jpg" alt="Logo Design 3">
+                        <div class="portfolio-overlay">
+                            <a href="#">View Large</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://i.ibb.co/tPzprLWp/do-a-unique-timeless-professional-and-minimalist-logo-design.webp" alt="Logo Design 4">
+                        <div class="portfolio-overlay">
+                            <a href="#">View Large</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://i.ibb.co/G34Hg4qW/do-a-unique-timeless-professional-and-minimalist-logo-design-1.webp" alt="Logo Design 5">
+                        <div class="portfolio-overlay">
+                            <a href="#">View Large</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://i.ibb.co/NnWnb4ZJ/Spring-Street-Brand-Style-Guide-q8pulz.jpg" alt="Logo Design 6">
+                        <div class="portfolio-overlay">
+                            <a href="#">View Large</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features / Why Choose Me -->
+        <section id="services" class="features">
+            <div class="container">
+                <h2 class="section-title">Why Choose Me?</h2>
+                <p class="section-subtitle"> specialize in creating modern, minimalist, and timeless logo designs that make your business unforgettable across digital and print platforms..</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-bolt feature-icon"></i>
+                        <h3>Super Fast Delivery</h3>
+                        <p>Get your initial logo concepts within 24 hours. Urgent deadlines are our specialty.</p>
+                    </div>                    
+                    <div class="feature-card">
+                        <i class="fa-solid fa-file-export feature-icon"></i>
+                        <h3>All Source Files</h3>
+                        <p>You receive all necessary file formats: AI, EPS, PDF, PNG, JPG, and SVG.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-headset feature-icon"></i>
+                        <h3>24/7 Support</h3>
+                        <p>Have a question? I am available anytime to discuss your project.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Packages -->
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <h2 class="section-title">Pricing Packages</h2>
+                <p class="section-subtitle">Choose the package that best fits your business needs.</p>
+                
+                <div class="pricing-grid">
+                    <!-- Basic -->
+                    <div class="pricing-card">
+                        <h3>Basic</h3>
+                        <div class="price">$145 <span>/project</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fa-solid fa-check"></i> Save up to 20% with Subscribe to Save</li>
+                            <li><i class="fa-solid fa-check"></i>   Logo design along with transparent background</li>
+                            <li><i class="fa-solid fa-check"></i> (JPEG PNG) Files + Source files</li>
+                            <li><i class="fa-solid fa-check"></i> 1-Revision</li>
+                            <li><i class="fa-solid fa-check"></i> 3-day delivery</li>
+                        </ul>
+                        <a href="https://go.fiverr.com/visit/?bta=891044&brand=fp&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fmrtranscendence%252Fdo-a-unique-timeless-professional-and-minimalist-logo-design%253Fcontext_referrer%253Dsubcategory_listing%2526source%253Ddrop_down_filters%2526ref_ctx_id%253Db0541632f7ac476ca956acaaad7b1ea1%2526pckg_id%253D1%2526pos%253D8%2526context_type%253Drating%2526funnel%253Db0541632f7ac476ca956acaaad7b1ea1%2526ref%253Dpro%25253Aany%25257Cseller_level%25253Atop_rated_seller%2526imp_id%253Dada04b23-88dc-4d49-81fd-c7709064b751" class="btn btn-outline">Select Plan</a>
+                    </div>
+
+                    <!-- Standard -->
+                    <div class="pricing-card">
+                        <h3>Standard</h3>
+                        <div class="price">$275 <span>/project</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fa-solid fa-check"></i> Save up to 20% with Subscribe to Save</li>
+                            <li><i class="fa-solid fa-check"></i> 2 Creative variation</li>
+                            <li><i class="fa-solid fa-check"></i> JPEG PNG + Source files</li>
+                            <li><i class="fa-solid fa-check"></i> 2-Revisions</li>
+                            <li><i class="fa-solid fa-check"></i> Branding Research and Analysis</li>
+                            <li><i class="fa-solid fa-check"></i> 3-day delivery</li>
+                        </ul>
+                        <a href="https://go.fiverr.com/visit/?bta=891044&brand=fp&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fmrtranscendence%252Fdo-a-unique-timeless-professional-and-minimalist-logo-design%253Fcontext_referrer%253Dsubcategory_listing%2526source%253Ddrop_down_filters%2526ref_ctx_id%253Db0541632f7ac476ca956acaaad7b1ea1%2526pckg_id%253D1%2526pos%253D8%2526context_type%253Drating%2526funnel%253Db0541632f7ac476ca956acaaad7b1ea1%2526ref%253Dpro%25253Aany%25257Cseller_level%25253Atop_rated_seller%2526imp_id%253Dada04b23-88dc-4d49-81fd-c7709064b751" class="btn btn-outline">Select Plan</a>
+                    </div>
+
+                    <!-- Premium -->
+                    <div class="pricing-card popular">
+                        <div class="badge">MOST POPULAR</div>
+                        <h3>Premium</h3>
+                        <div class="price">$315 <span>/project</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fa-solid fa-check"></i> Save up to 20% with Subscribe to Save</li>
+                            <li><i class="fa-solid fa-check"></i> 4 logo concepts, logo style guide,</li>
+                            <li><i class="fa-solid fa-check"></i> social kit, stationery, unlimited revisions</li>
+                            <li><i class="fa-solid fa-check"></i> Free zoom calls</li>
+                            <li><i class="fa-solid fa-check"></i> 8-Revisions</li>
+                            <li><i class="fa-solid fa-check"></i> 3-day delivery</li>
+                        </ul>
+                        <a href="https://go.fiverr.com/visit/?bta=891044&brand=fp&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fmrtranscendence%252Fdo-a-unique-timeless-professional-and-minimalist-logo-design%253Fcontext_referrer%253Dsubcategory_listing%2526source%253Ddrop_down_filters%2526ref_ctx_id%253Db0541632f7ac476ca956acaaad7b1ea1%2526pckg_id%253D1%2526pos%253D8%2526context_type%253Drating%2526funnel%253Db0541632f7ac476ca956acaaad7b1ea1%2526ref%253Dpro%25253Aany%25257Cseller_level%25253Atop_rated_seller%2526imp_id%253Dada04b23-88dc-4d49-81fd-c7709064b751" class="btn btn-primary">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="reviews" class="testimonials">
+            <div class="container">
+                <h2 class="section-title">Client Reviews</h2>
+                <p class="section-subtitle">See what our happy customers say about working with us.</p>
+                
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"I reached out to them before actually purchasing their service with questions about if I would be wasting my money because I'm a bit of a paranoid. They were patient and we talked about the possibilities with the logo I wanted to create and the stars aligned! They were fast to respond, delivered everything I asked and were open to my revisions without any complaints or disagreements. I would work with them again and again!"</p>
+                        <div class="client-info">
+                            <img src="https://i.ibb.co/8D9r9sZ1/3974205-C-3-B1-C-4519-BF05-C71460-A37865.webp" alt="Client" class="client-avatar">
+                            <div>
+                                <h4>diantebah1</h4>
+                                <small>Netherlands</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"ABHI IS INCREDIBLE!!! I’m the most particular clients ever with a million tiny details, and he CRUSHED every single one! He went WAY above and beyond, patiently perfecting everything through endless revisions, never rushing me, and only called it done when I screamed “THIS SEALS THE DEAL!!!” (even if it took longer). The final logo & branding? ABSOLUTE PERFECTION! Better than my wildest dreams! Already booked him for my next project because NO ONE else comes close. If you want mind-blowing work and a designer who cares like it’s his own brand, HIRE ABHI NOW!!! Thank you thank you thank you!!!"</p>
+                        <div class="client-info">
+                            <img src="https://i.ibb.co/zWGbYGzj/211337db-94f2-4c70-9948-0d0c78360717.webp" alt="Client" class="client-avatar">
+                            <div>
+                                <h4>aucarr</h4>
+                                <small>United States</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p>"Abhi is absolutely exceptional. He delivered more than what was included in his scope of work. He took the time to understand the brand and vision. Ahbi was very quick to respond and only made one small revision. I highly recommend Ahbi and look forward to working together on future projects."</p>
+                        <div class="client-info">
+                            <img src="https://i.ibb.co/PZBM6xv0/a0846693-7ad6-4bff-8ea5-39a416329b72.webp" alt="Client" class="client-avatar">
+                            <div>
+                                <h4>pnwhiggy</h4>
+                                <small>United States</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq">
+            <div class="container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What is included in your logo design service?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>My logo design service includes a custom, minimalist logo tailored to your brand. You'll receive high-quality logo files in various formats. We do not use AI-generated designs, templates, or any other pre-made images. Every design is hand-crafted by a human.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What is the process of creating a logo?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The process begins with gathering your requirements through a detailed questionnaire. Once I have a clear understanding of your brand, I'll provide initial design concepts. After your feedback, I'll refine the design until it meets your expectations. Final files will be delivered after approval.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How long will it take to receive my logo?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The typical turnaround time is 48 hours for initial designs; revision rounds may require extra time, depending on the complexity of the project and your feedback. If you need a faster delivery, I offer an extra-fast delivery for an additional fee.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                         Which package do you recommend the most?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>I recommend the Premium Package for Complete Branding & Identity Kit for the most comprehensive branding solution. It includes 4 logo concepts, source files, unlimited revisions, a style guide, social media kit, and stationery—everything needed to build a strong, consistent brand for long-term growth.</p>
+                    </div>
+                </div>
+                  <div class="faq-item">
+                    <button class="faq-question">
+                         Will I own the rights to the logo, and what file formats will I receive?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>I recommend the Premium Package for Complete Branding & Identity Kit for the most comprehensive branding solution. It includes 4 logo concepts, source files, unlimited revisions, a style guide, social media kit, and stationery—everything needed to build a strong, consistent brand for long-term growth.</p></p>
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <h2>Ready to start your project?</h2>
+            <p style="margin-bottom: 20px; color: #ccc;">Let's create something amazing together.</p>
+            <a href="https://go.fiverr.com/visit/?bta=891044&brand=fp&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fmrtranscendence%252Fdo-a-unique-timeless-professional-and-minimalist-logo-design%253Fcontext_referrer%253Dsubcategory_listing%2526source%253Ddrop_down_filters%2526ref_ctx_id%253Db0541632f7ac476ca956acaaad7b1ea1%2526pckg_id%253D1%2526pos%253D8%2526context_type%253Drating%2526funnel%253Db0541632f7ac476ca956acaaad7b1ea1%2526ref%253Dpro%25253Aany%25257Cseller_level%25253Atop_rated_seller%2526imp_id%253Dada04b23-88dc-4d49-81fd-c7709064b751" class="btn btn-primary" style="margin-bottom: 40px;">Order Now on Fiverr</a>
+            
+                       
+            <p class="footer-text">&copy; 2026 Abhi C. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close other open items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
